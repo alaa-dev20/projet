@@ -442,8 +442,6 @@
       <p>Notre équipe vous répond sous 24h</p>
     </section>
 
-    <!-- ================= CONTACT FORM ================= -->
-
     <main>
       <section class="contact-wrap">
         <div class="form-card">
@@ -521,8 +519,6 @@
           </form>
         </div>
 
-        <!-- ================= INFORMATION ================= -->
-
         <div class="info-card">
           <div class="info-block">
             <h2>Infos</h2>
@@ -562,8 +558,6 @@
             </div>
           </div>
 
-          <!-- ================= SOCIAL ================= -->
-
           <div class="info-block">
             <h2>Réseaux</h2>
 
@@ -581,8 +575,6 @@
           </div>
         </div>
       </section>
-
-      <!-- ================= FAQ ================= -->
 
       <section class="faq-wrap">
         <h2>FAQ - Questions fréquentes</h2>
@@ -620,25 +612,19 @@
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-
     <footer>
       <p>© 2026 OTAKO FASHION — Tous droits réservés.</p>
     </footer>
-
-    <!-- ================= JAVASCRIPT ================= -->
 
     <script>
       const contactForm = document.getElementById("contactForm");
 
       const successMsg = document.getElementById("successMsg");
 
-      // Envoyer le formulaire
 
       contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        // Vérifier les informations
 
         if (!contactForm.checkValidity()) {
           contactForm.reportValidity();
@@ -646,15 +632,9 @@
           return;
         }
 
-        // Afficher le message de confirmation
-
         successMsg.style.display = "block";
 
-        // Réinitialiser le formulaire
-
         contactForm.reset();
-
-        // Masquer le message après 4 secondes
 
         setTimeout(function () {
           successMsg.style.display = "none";
