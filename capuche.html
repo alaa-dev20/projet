@@ -1,143 +1,309 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boutique ANIME - Nouvelle Collection</title>
-    <link rel="stylesheet" href="projet2.css">
+
+    <title>OTAKO FASHION - T-Shirts Anime</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="bootstrap-5.3.8-dist/js/bootstrap.min.js">
+    <link rel="stylesheet" href="projet2.css">
 </head>
-<header>
-        <div class="logo">OTAKO FASHION </div>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">OTAKO FASHION</div>
+
         <nav>
             <a href="projet2.html">Accueil</a>
             <a href="T-SHIRT.HTML">T-shirt</a>
             <a href="capuche.html">Capuche</a>
-            <a href="#">Nouveautés</a>
-            <a href="#">Contact</a>
-            <a href="panier.html">🛒Mon Panier</a>
+            <a href="#contact">Contact</a>
+            <a href="panier.html">🛒 Mon Panier</a>
         </nav>
     </header>
-<body>
-    <section class="products" id="catalogue">
-        <h2>Catalogue</h2> 
-    <div class="grid">
-            
-        <div class="product">
-                <img src="KILUA.jpeg" alt="">
-                <h3>KILLUA ZOLODYCK</h3>
-                <p>99.99 dh</p>
-                <div class="product-overlay">
-                    <h3 class="overlay-title">KILLUA ZOLODYCK</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('KILLUA ZOLDYCK ajouté au panier!')">Acheter</button>
-                </div>
-                
-        </div>
 
+    <!-- CATALOGUE -->
+    <section class="products" id="catalogue">
+
+        <h2>Catalogue T-Shirts Anime</h2>
+
+        <div class="grid">
+
+            <!-- PRODUCT 1 -->
             <div class="product">
-                <img src="ONE.jpg" alt="">
+                <img src="KILUA.jpeg" alt="Killua Zoldyck">
+
+                <h3>KILLUA ZOLDYCK</h3>
+                <p>99.99 DH</p>
+
+                <div class="product-overlay">
+                    <h3 class="overlay-title">KILLUA ZOLDYCK</h3>
+
+                    <p class="overlay-description">
+                        T-shirt Hunter x Hunter avec Killua Zoldyck.
+                        Un design électrique pour les fans du manga.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('KILLUA ZOLDYCK', 99.99, 'KILUA.jpeg')">
+                        Acheter
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product">
+                <img src="ONE.jpg" alt="One Piece">
+
                 <h3>ONE PIECE</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">ONE PIECE</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('ONE PIECE ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        Rejoignez l'équipage du chapeau de paille
+                        avec Luffy et ses amis.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('ONE PIECE', 99.99, 'ONE.jpg')">
+                        Acheter
+                    </button>
                 </div>
-                
             </div>
 
+            <!-- PRODUCT 3 -->
             <div class="product">
-                <img src="EREN.jpg" alt="">
+                <img src="EREN.jpg" alt="Attack on Titan">
+
                 <h3>ATTACK ON TITAN</h3>
-                <p>120.00 dh</p>
+                <p>120.00 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">ATTACK ON TITAN</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                    <button class="buy-btn" onclick="alert('ATTACK ON TITAN ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt inspiré d'Eren Yeager et
+                        de l'univers Attack on Titan.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('ATTACK ON TITAN', 120, 'EREN.jpg')">
+                        Acheter
+                    </button>
                 </div>
-                
             </div>
-            
+
+            <!-- PRODUCT 4 -->
             <div class="product">
-                <img src="NARUTO1.jpg" alt="">
+                <img src="NARUTO1.jpg" alt="Naruto">
+
                 <h3>NARUTO</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">NARUTO</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                    <button class="buy-btn" onclick="alert('NARUTO ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt Naruto Uzumaki.
+                        Montrez votre passion pour le monde ninja.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('NARUTO', 99.99, 'NARUTO1.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
-            
+
+            <!-- PRODUCT 5 -->
             <div class="product">
-                <img src="MY HERO ACADEMIA.jpg" alt="">
-                <h3> MY HERO ACADEMIA </h3>
-                <p>120.00 dh</p>
+                <img src="MY HERO ACADEMIA.jpg" alt="My Hero Academia">
+
+                <h3>MY HERO ACADEMIA</h3>
+                <p>120.00 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">MY HERO ACADEMIA</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('MY HERO ACADEMIA ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt inspiré de Deku et ses héros préférés.
+                        Un design pour les fans de My Hero Academia.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('MY HERO ACADEMIA', 120, 'MY HERO ACADEMIA.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
-            
+
+            <!-- PRODUCT 6 -->
             <div class="product">
-                <img src="UCHIHA.jpg" alt="">
+                <img src="UCHIHA.jpg" alt="Uchiha">
+
                 <h3>UCHIHA</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">UCHIHA</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('MY HERO ACADEMIA ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt du célèbre clan Uchiha.
+                        Un design inspiré de l'univers Naruto.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('UCHIHA', 99.99, 'UCHIHA.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
-            
+
+            <!-- PRODUCT 7 -->
             <div class="product">
-                <img src="ZORO .jpg" alt="">
+                <img src="ZORO .jpg" alt="One Piece Zoro">
+
                 <h3>ONE PIECE ZORO</h3>
-                <p>120.00 dh</p>
+                <p>120.00 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">ONE PIECE ZORO</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('ONE PIECE ZORO ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt dédié à Roronoa Zoro,
+                        le célèbre sabreur de One Piece.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('ONE PIECE ZORO', 120, 'ZORO .jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
-            
+
+            <!-- PRODUCT 8 -->
             <div class="product">
-                <img src="ITACHI.jpg" alt="">
+                <img src="ITACHI.jpg" alt="Itachi Uchiha">
+
                 <h3>ITACHI UCHIHA</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">ITACHI UCHIHA</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('MY HERO ACADEMIA ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt inspiré du légendaire Itachi Uchiha.
+                        Un design pour les fans de Naruto.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('ITACHI UCHIHA', 99.99, 'ITACHI.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
+
+            <!-- PRODUCT 9 -->
             <div class="product">
-                <img src="DEMON.jpg" alt="">
+                <img src="DEMON.jpg" alt="Demon Slayer">
+
                 <h3>DEMON SLAYER</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">DEMON SLAYER</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('DEMON SLAYER ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt inspiré de Tanjiro et
+                        de l'univers Kimetsu no Yaiba.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('DEMON SLAYER', 99.99, 'DEMON.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
+
+            <!-- PRODUCT 10 -->
             <div class="product">
-                <img src="IPPO.jpg" alt="">
-                <a href=""></a>
+                <img src="IPPO.jpg" alt="Hajime no Ippo">
+
                 <h3>HAJIME NO IPPO</h3>
-                <p>99.99 dh</p>
+                <p>99.99 DH</p>
+
                 <div class="product-overlay">
                     <h3 class="overlay-title">HAJIME NO IPPO</h3>
-                    <p class="overlay-description">Rejoignez l'équipage du chapeau de paille ! Design exclusif avec les personnages emblématiques. Tissu doux et confortable.</p>
-                <button class="buy-btn" onclick="alert('HAJIME NO IPPO ajouté au panier!')">Acheter</button>
+
+                    <p class="overlay-description">
+                        T-shirt inspiré de Hajime no Ippo.
+                        Pour les passionnés de boxe et d'anime.
+                    </p>
+
+                    <button class="buy-btn"
+                        onclick="addToCart('HAJIME NO IPPO', 99.99, 'IPPO.jpg')">
+                        Acheter
+                    </button>
                 </div>
             </div>
 
         </div>
     </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>© 2026 OTAKO FASHION - Tous droits réservés.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Récupérer le panier existant
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Ajouter un produit au panier
+        function addToCart(name, price, image) {
+
+            // Vérifier si le produit existe déjà
+            let existingProduct = cart.find(
+                product => product.name === name
+            );
+
+            if (existingProduct) {
+
+                // Augmenter la quantité
+                existingProduct.quantity++;
+
+            } else {
+
+                // Ajouter un nouveau produit
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+
+            }
+
+            // Sauvegarder dans localStorage
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert(name + " ajouté au panier avec succès !");
+        }
+
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
