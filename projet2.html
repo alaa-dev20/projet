@@ -12,7 +12,6 @@
 
 <body>
 
-    <!-- HEADER -->
     <header>
         <div class="logo">OTAKO FASHION</div>
 
@@ -30,8 +29,6 @@
         </nav>
     </header>
 
-
-    <!-- HERO SECTION -->
     <section class="hero">
 
         <h1>OTAKO FASHION</h1>
@@ -44,15 +41,12 @@
 
     </section>
 
-
-    <!-- PRODUCTS SECTION -->
     <section class="products" id="catalogue">
 
         <h2>Notre Catalogue</h2>
 
         <div class="grid">
 
-            <!-- PRODUCT 1 -->
             <div class="product">
 
                 <img src="img.jpg" alt="Death Note">
@@ -82,8 +76,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 2 -->
             <div class="product">
 
                 <img src="img5jpg.jpg" alt="One Piece">
@@ -113,8 +105,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 3 -->
             <div class="product">
 
                 <img src="img6.jpg" alt="Attack on Titan">
@@ -144,8 +134,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 4 -->
             <div class="product">
 
                 <img src="MY HERO ACADEMIA.jpg" alt="My Hero Academia">
@@ -175,8 +163,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 5 -->
             <div class="product">
 
                 <img src="KILUA.jpeg" alt="Killua Zoldyck">
@@ -206,8 +192,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 6 -->
             <div class="product">
 
                 <img src="UCHIHA.jpg" alt="Uchiha">
@@ -237,8 +221,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 7 -->
             <div class="product">
 
                 <img src="img7.jpg" alt="Monster">
@@ -268,8 +250,6 @@
 
             </div>
 
-
-            <!-- PRODUCT 8 -->
             <div class="product">
 
                 <img src="DEMON.jpg" alt="Demon Slayer">
@@ -303,8 +283,6 @@
 
     </section>
 
-
-    <!-- FEATURES SECTION -->
     <section class="section">
 
         <div class="features">
@@ -356,23 +334,16 @@
 
     </section>
 
-
-    <!-- FOOTER -->
     <footer id="contact">
 
         <p>© 2026 OTAKO FASHION - Tous droits réservés.</p>
 
     </footer>
 
-
-    <!-- JAVASCRIPT -->
     <script>
 
-        // Récupérer les produits du panier depuis localStorage
         let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-
-        // Sauvegarder le panier
         function saveCart() {
 
             localStorage.setItem("cart", JSON.stringify(cart));
@@ -380,7 +351,6 @@
         }
 
 
-        // Calculer et afficher le nombre total de produits
         function updateCartCount() {
 
             let count = cart.reduce((total, product) => {
@@ -393,8 +363,6 @@
 
         }
 
-
-        // Ajouter un produit au panier
         function addToCart(name, price, image) {
 
             let existingProduct = cart.find(product => {
@@ -421,22 +389,14 @@
 
             }
 
-
-            // Sauvegarder les modifications
             saveCart();
 
-
-            // Actualiser le compteur
             updateCartCount();
 
-
-            // Message de confirmation
             alert(name + " ajouté au panier avec succès !");
 
         }
 
-
-        // Initialisation de la page
         updateCartCount();
 
     </script>
