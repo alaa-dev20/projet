@@ -4,239 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - OTAKO FASHION</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-
-        body { background: #111; color: #fff; }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            background: #000;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 2px solid #ff3333;
-        }
-
-        header .logo { font-size: 26px; font-weight: bold; color: #ff3333; }
-        header nav a { margin-left: 22px; text-decoration: none; color: #fff; font-size: 15px; transition: color 0.3s; }
-        header nav a:hover { color: #ff3333; }
-
-        /* HERO */
-        .hero { text-align: center; padding: 80px 40px; background: #000; }
-        .hero h1 { font-size: 52px; letter-spacing: 6px; text-transform: uppercase; }
-        .hero h1 span { color: #ff3333; }
-        .hero p { color: #888; margin-top: 10px; font-size: 15px; letter-spacing: 2px; }
-
-        /* LAYOUT */
-        .contact-wrap {
-            max-width: 960px;
-            margin: 60px auto;
-            padding: 0 30px;
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 30px;
-        }
-
-        /* FORM */
-        .form-card {
-            background: #1a1a1a;
-            border-radius: 12px;
-            padding: 35px;
-            border: 1px solid #2a2a2a;
-        }
-
-        .form-card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: #ff3333; margin-bottom: 25px; }
-
-        .form-group { margin-bottom: 14px; }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-            font-family: Arial, sans-serif;
-        }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #ff3333; }
-        .form-group select option { background: #1a1a1a; }
-        .form-group textarea { resize: vertical; min-height: 110px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-        .submit-btn {
-            width: 100%;
-            padding: 13px;
-            background: #ff3333;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            margin-top: 5px;
-            transition: background 0.3s, transform 0.2s;
-        }
-        .submit-btn:hover { background: #cc0000; transform: translateY(-2px); }
-
-        .success-msg {
-            display: none;
-            background: #1a2e1a;
-            border: 1px solid #4caf50;
-            border-radius: 8px;
-            padding: 12px;
-            color: #4caf50;
-            text-align: center;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        /* INFO */
-        .info-card { display: flex; flex-direction: column; gap: 15px; }
-
-        .info-block {
-            background: #1a1a1a;
-            border-radius: 12px;
-            padding: 25px;
-            border: 1px solid #2a2a2a;
-        }
-        .info-block h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: #ff3333; margin-bottom: 18px; }
-
-        .info-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
-        .info-item:last-child { margin-bottom: 0; }
-        .info-icon { font-size: 20px; min-width: 28px; }
-        .info-text strong { color: #fff; font-size: 13px; display: block; margin-bottom: 2px; }
-        .info-text p { font-size: 13px; color: #888; line-height: 1.5; }
-
-        .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
-        .social-btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: bold; text-decoration: none; color: #fff; transition: opacity 0.3s, transform 0.2s; }
-        .social-btn:hover { opacity: 0.85; transform: translateY(-2px); }
-        .social-btn.ig { background: linear-gradient(135deg, #f09433, #dc2743, #bc1888); }
-        .social-btn.tt { background: #222; border: 1px solid #555; }
-        .social-btn.wa { background: #25D366; }
-
-        /* FAQ */
-        .faq-wrap { max-width: 960px; margin: 0 auto 60px; padding: 0 30px; }
-        .faq-wrap h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: #ff3333; margin-bottom: 18px; }
-        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .faq-item { background: #1a1a1a; border-radius: 10px; padding: 20px; border-left: 3px solid #ff3333; transition: background 0.3s; }
-        .faq-item:hover { background: #222; }
-        .faq-item h4 { font-size: 13px; color: #fff; margin-bottom: 8px; }
-        .faq-item p { font-size: 13px; color: #888; line-height: 1.6; }
-
-        footer { padding: 20px; background: #000; color: #555; text-align: center; font-size: 13px; border-top: 1px solid #222; }
-
-        @media (max-width: 768px) {
-            .contact-wrap, .faq-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 34px; }
-            header { padding: 15px 20px; }
-            header nav a { margin-left: 12px; font-size: 13px; }
-        }
-    </style>
+    <link rel="stylesheet" href="projet2.css">
+    <script src="cart.js" defer></script>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">OTAKO FASHION</div>
-        <nav>
-            <a href="projet2.html">Accueil</a>
-            <a href="T-SHIRT.HTML">T-shirt</a>
-            <a href="capuche.html">Capuche</a>
-            <a href="#">Nouveautés</a>
-            <a href="contact.html">Contact</a>
-            <a href="panier.html">🛒 Panier</a>
-        </nav>
-    </header>
+<header>
+    <div class="logo">OTAKO <span>FASHION</span></div>
 
-    <section class="hero">
-        <h1>NOUS <span>CONTACTER</span></h1>
-        <p>Notre équipe vous répond sous 24h</p>
-    </section>
+    <nav>
+        <a href="projet2.html">Accueil</a>
+        <a href="T-SHIRT.HTML">T-Shirts</a>
+        <a href="panier.html">Panier 🛒 <span id="cart-count">0</span></a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
 
-    <div class="contact-wrap">
-        <div class="form-card">
-            <h2>Envoyer un message</h2>
-            <div class="success-msg" id="successMsg">✅ Message envoyé ! On vous répond bientôt.</div>
-            <div class="form-row">
-                <div class="form-group"><input type="text" id="prenom" placeholder="Prénom"></div>
-                <div class="form-group"><input type="text" id="nom" placeholder="Nom"></div>
-            </div>
-            <div class="form-group"><input type="email" id="email" placeholder="Email"></div>
-            <div class="form-group"><input type="tel" placeholder="Téléphone (optionnel)"></div>
-            <div class="form-group">
-                <select>
-                    <option value="">Sujet</option>
-                    <option>Commande en cours</option>
-                    <option>Retour / Échange</option>
-                    <option>Question produit</option>
-                    <option>Livraison</option>
-                    <option>Autre</option>
-                </select>
-            </div>
-            <div class="form-group"><textarea id="message" placeholder="Votre message..."></textarea></div>
-            <button class="submit-btn" onclick="sendMsg()">Envoyer</button>
-        </div>
+<section class="contact-section">
+    <h1>Contactez-nous</h1>
 
-        <div class="info-card">
-            <div class="info-block">
-                <h2>Infos</h2>
-                <div class="info-item">
-                    <div class="info-icon">📍</div>
-                    <div class="info-text"><strong>Adresse</strong><p>Casablanca, Maroc — Maarif, Rue 42</p></div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">📞</div>
-                    <div class="info-text"><strong>Téléphone</strong><p>+212 6 XX XX XX XX<br>Lun–Sam 9h–20h</p></div>
-                </div>
-                <div class="info-item">
-                    <div class="info-icon">✉️</div>
-                    <div class="info-text"><strong>Email</strong><p>contact@otakofashion.ma</p></div>
-                </div>
-            </div>
+    <form>
+        <input type="text" placeholder="Votre nom" required>
+        <input type="email" placeholder="Votre email" required>
+        <input type="text" placeholder="Sujet" required>
+        <textarea placeholder="Votre message" required></textarea>
 
-            <div class="info-block">
-                <h2>Réseaux</h2>
-                <div class="social-links">
-                    <a href="#" class="social-btn ig">📸 Instagram</a>
-                    <a href="#" class="social-btn tt">🎵 TikTok</a>
-                    <a href="#" class="social-btn wa">💬 WhatsApp</a>
-                </div>
-            </div>
-        </div>
-    </div>
+        <button type="submit">Envoyer</button>
+    </form>
+</section>
 
-    <div class="faq-wrap">
-        <h2>FAQ</h2>
-        <div class="faq-grid">
-            <div class="faq-item"><h4>🚚 Délai de livraison ?</h4><p>2 à 5 jours ouvrables au Maroc. Gratuit dès 300 DH.</p></div>
-            <div class="faq-item"><h4>↩️ Retourner un article ?</h4><p>30 jours pour les retours. Article non porté, étiquette intacte.</p></div>
-            <div class="faq-item"><h4>📏 Choisir ma taille ?</h4><p>Guide des tailles sur chaque fiche produit. On reste dispo.</p></div>
-            <div class="faq-item"><h4>💳 Modes de paiement ?</h4><p>Paiement à la livraison, virement bancaire, carte en ligne.</p></div>
-        </div>
-    </div>
-
-    <footer>© 2025 OTAKO FASHION — Tous droits réservés.</footer>
-
-    <script>
-        function sendMsg() {
-            if (!document.getElementById('prenom').value || !document.getElementById('email').value || !document.getElementById('message').value) {
-                alert('⚠️ Remplissez au moins le prénom, l\'email et le message.');
-                return;
-            }
-            const msg = document.getElementById('successMsg');
-            msg.style.display = 'block';
-            ['prenom','nom','email','message'].forEach(id => document.getElementById(id).value = '');
-            setTimeout(() => msg.style.display = 'none', 4000);
-        }
-    </script>
+<footer>
+    <p>© 2026 OTAKO FASHION</p>
+</footer>
 
 </body>
 </html>

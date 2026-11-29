@@ -2,110 +2,39 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Mon Panier - OTAKO FASHION</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <title>Mon Panier</title>
     <link rel="stylesheet" href="projet2.css">
-    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
-
-    <style>
-        body {
-            background-color: #f5f5f5;
-        }
-
-        .cart-item {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .cart-item img {
-            width: 90px;
-            border-radius: 8px;
-        }
-    </style>
+    <script src="cart.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-    <div class="logo">OTAKO FASHION</div>
+<header>
+    <div class="logo">OTAKO <span>FASHION</span></div>
+
     <nav>
         <a href="projet2.html">Accueil</a>
-        <a href="T-SHIRT.HTML">T-shirt</a>
-        <a href="capuche.html">Capuche</a>
-        <a href="#">Nouveautés</a>
-        <a href="#">Contact</a>
-        <a href="panier.html">🛒 Mon Panier</a>
+        <a href="T-SHIRT.HTML">T-Shirts</a>
+        <a href="panier.html">Panier 🛒 <span id="cart-count">0</span></a>
+        <a href="contact.html">Contact</a>
     </nav>
 </header>
 
-<div class="container mt-5">
-    <h2 class="mb-4">🛒 Mon Panier</h2>
+<section class="cart-section">
+    <h1>Mon Panier</h1>
 
     <div id="cart-items"></div>
 
-    <h4 class="mt-4">
-        Total : <span id="cart-total">0</span> DH
-    </h4>
+    <div class="cart-total">
+        <h2>Total : <span id="total">0 DH</span></h2>
+        <a href="T-SHIRT.HTML" class="btn">Continuer mes achats</a>
+    </div>
+</section>
 
-    <button class="btn btn-danger mt-3" onclick="clearCart()">Vider le panier</button>
-    <a href="projet2.html" class="btn btn-secondary mt-3">⬅ Continuer vos achats</a>
-</div>
-
-<script>
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-const cartItemsDiv = document.getElementById("cart-items");
-const cartTotalSpan = document.getElementById("cart-total");
-
-function displayCart() {
-    cartItemsDiv.innerHTML = "";
-    let total = 0;
-
-    if (cart.length === 0) {
-        cartItemsDiv.innerHTML = "<p>Votre panier est vide 😢</p>";
-        cartTotalSpan.textContent = "0";
-        return;
-    }
-
-    cart.forEach((item, index) => {
-        total += item.price * item.quantity;
-
-        cartItemsDiv.innerHTML += `
-            <div class="cart-item">
-                <img src="${item.image}">
-                <div>
-                    <h5>${item.name}</h5>
-                    <p>${item.price} DH × ${item.quantity}</p>
-                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${index})">
-                        Supprimer
-                    </button>
-                </div>
-            </div>
-        `;
-    });
-
-    cartTotalSpan.textContent = total.toFixed(2);
-}
-
-function removeItem(index) {
-    cart.splice(index, 1);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    displayCart();
-}
-
-function clearCart() {
-    localStorage.removeItem("cart");
-    cart = [];
-    displayCart();
-}
-
-displayCart();
-</script>
+<footer>
+    <p>© 2026 OTAKO FASHION</p>
+</footer>
 
 </body>
 </html>
