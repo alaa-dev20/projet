@@ -1,111 +1,596 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Mon Panier - OTAKO FASHION</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="projet2.css">
-    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <meta name="description"
+        content="Consultez votre panier OTAKO FASHION et gérez vos achats de T-shirts Anime.">
 
+    <title>Mon Panier | OTAKO FASHION</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+        href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="projet2.css">
+
+    <!-- CSS du panier -->
     <style>
+
         body {
             background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
         }
 
         .cart-item {
-            background: white;
+            background: #f8f8f8;
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 15px;
+
             display: flex;
-            gap: 15px;
             align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
         }
 
         .cart-item img {
             width: 90px;
+            height: 90px;
+            object-fit: cover;
             border-radius: 8px;
         }
+
+        .cart-info h5 {
+            margin-bottom: 8px;
+        }
+
+        .cart-info p {
+            margin-bottom: 0;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .quantity-controls button:hover {
+            background: #222;
+            color: white;
+        }
+
+        .quantity {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-summary {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+            margin-top: 25px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .empty-cart h3 {
+            margin-bottom: 15px;
+        }
+
+        .total-price {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 576px) {
+
+            .cart-container {
+                margin: 20px 10px;
+                padding: 15px;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+            }
+
+            .cart-product {
+                width: 100%;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
+
+    <!-- ================= HEADER ================= -->
+
     <header>
-    <div class="logo">OTAKO FASHION</div>
-    <nav>
-        <a href="projet2.html">Accueil</a>
-        <a href="T-SHIRT.HTML">T-shirt</a>
-        <a href="capuche.html">Capuche</a>
-        <a href="#">Nouveautés</a>
-        <a href="#">Contact</a>
-        <a href="panier.html">🛒 Mon Panier</a>
-    </nav>
-</header>
 
-<div class="container mt-5">
-    <h2 class="mb-4">🛒 Mon Panier</h2>
+        <div class="logo">
+            OTAKO FASHION
+        </div>
 
-    <div id="cart-items"></div>
+        <nav aria-label="Navigation principale">
 
-    <h4 class="mt-4">
-        Total : <span id="cart-total">0</span> DH
-    </h4>
+            <a href="projet2.html">Accueil</a>
 
-    <button class="btn btn-danger mt-3" onclick="clearCart()">Vider le panier</button>
-    <a href="projet2.html" class="btn btn-secondary mt-3">⬅ Continuer vos achats</a>
-</div>
+            <a href="T-SHIRT.HTML">T-shirt</a>
 
-<script>
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-const cartItemsDiv = document.getElementById("cart-items");
-const cartTotalSpan = document.getElementById("cart-total");
+            <a href="capuche.html">Capuche</a>
 
-function displayCart() {
-    cartItemsDiv.innerHTML = "";
-    let total = 0;
+            <a href="projet2.html#catalogue">Nouveautés</a>
 
-    if (cart.length === 0) {
-        cartItemsDiv.innerHTML = "<p>Votre panier est vide 😢</p>";
-        cartTotalSpan.textContent = "0";
-        return;
-    }
+            <a href="projet2.html#contact">Contact</a>
 
-    cart.forEach((item, index) => {
-        total += item.price * item.quantity;
+            <a href="panier.html" aria-current="page">
+                🛒 Mon Panier
+            </a>
 
-        cartItemsDiv.innerHTML += `
-            <div class="cart-item">
-                <img src="${item.image}">
-                <div>
-                    <h5>${item.name}</h5>
-                    <p>${item.price} DH × ${item.quantity}</p>
-                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${index})">
-                        Supprimer
-                    </button>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= PANIER ================= -->
+
+    <main class="container">
+
+        <section class="cart-container">
+
+            <h2 class="mb-4">
+                🛒 Mon Panier
+            </h2>
+
+            <!-- Nombre de produits -->
+
+            <p>
+                Nombre de produits :
+                <strong id="cart-count">0</strong>
+            </p>
+
+
+            <!-- Liste des produits -->
+
+            <div id="cart-items"></div>
+
+
+            <!-- Résumé du panier -->
+
+            <div class="cart-summary">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <h4>Total :</h4>
+
+                    <span class="total-price">
+                        <span id="cart-total">0.00</span> DH
+                    </span>
+
                 </div>
+
+
+                <!-- Boutons -->
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+
+                    <button type="button"
+                        class="btn btn-danger"
+                        onclick="clearCart()">
+
+                        Vider le panier
+
+                    </button>
+
+                    <a href="projet2.html"
+                        class="btn btn-secondary">
+
+                        ⬅ Continuer vos achats
+
+                    </a>
+
+                </div>
+
             </div>
-        `;
-    });
 
-    cartTotalSpan.textContent = total.toFixed(2);
-}
+        </section>
 
-function removeItem(index) {
-    cart.splice(index, 1);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    displayCart();
-}
+    </main>
 
-function clearCart() {
-    localStorage.removeItem("cart");
-    cart = [];
-    displayCart();
-}
 
-displayCart();
-</script>
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 OTAKO FASHION - Tous droits réservés.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // Récupérer le panier
+
+        let cart = [];
+
+        try {
+
+            cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (!Array.isArray(cart)) {
+                cart = [];
+            }
+
+        } catch (error) {
+
+            cart = [];
+
+        }
+
+
+        // Récupérer les éléments HTML
+
+        const cartItemsDiv = document.getElementById("cart-items");
+
+        const cartTotalSpan = document.getElementById("cart-total");
+
+        const cartCountSpan = document.getElementById("cart-count");
+
+
+        // Sauvegarder le panier
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+        }
+
+
+        // Afficher le panier
+
+        function displayCart() {
+
+            cartItemsDiv.innerHTML = "";
+
+            let total = 0;
+
+            let count = 0;
+
+
+            // Vérifier si le panier est vide
+
+            if (cart.length === 0) {
+
+                cartItemsDiv.innerHTML = `
+                    <div class="empty-cart">
+
+                        <h3>Votre panier est vide 😢</h3>
+
+                        <p>
+                            Découvrez nos T-shirts Anime
+                            et ajoutez vos produits préférés !
+                        </p>
+
+                        <a href="T-SHIRT.HTML"
+                            class="btn btn-dark mt-3">
+
+                            Découvrir les T-shirts
+
+                        </a>
+
+                    </div>
+                `;
+
+                cartTotalSpan.textContent = "0.00";
+
+                cartCountSpan.textContent = "0";
+
+                return;
+
+            }
+
+
+            // Parcourir les produits
+
+            cart.forEach((item, index) => {
+
+                let price = Number(item.price) || 0;
+
+                let quantity = Math.max(
+                    1,
+                    Math.floor(Number(item.quantity) || 1)
+                );
+
+                total += price * quantity;
+
+                count += quantity;
+
+
+                // Créer le produit
+
+                const productDiv = document.createElement("div");
+
+                productDiv.className = "cart-item";
+
+
+                // Partie produit
+
+                const productInfo = document.createElement("div");
+
+                productInfo.className = "cart-product";
+
+
+                const image = document.createElement("img");
+
+                image.src = item.image;
+
+                image.alt = item.name;
+
+                image.loading = "lazy";
+
+
+                const info = document.createElement("div");
+
+                info.className = "cart-info";
+
+
+                const title = document.createElement("h5");
+
+                title.textContent = item.name;
+
+
+                const priceText = document.createElement("p");
+
+                priceText.textContent = price.toFixed(2) + " DH";
+
+
+                const subtotal = document.createElement("p");
+
+                subtotal.className = "text-muted";
+
+                subtotal.textContent =
+                    "Sous-total : " + (price * quantity).toFixed(2) + " DH";
+
+
+                info.appendChild(title);
+
+                info.appendChild(priceText);
+
+                info.appendChild(subtotal);
+
+
+                productInfo.appendChild(image);
+
+                productInfo.appendChild(info);
+
+
+                // Contrôle des quantités
+
+                const controls = document.createElement("div");
+
+                controls.className = "quantity-controls";
+
+
+                const minusBtn = document.createElement("button");
+
+                minusBtn.type = "button";
+
+                minusBtn.textContent = "-";
+
+                minusBtn.setAttribute("aria-label", "Diminuer la quantité");
+
+                minusBtn.onclick = function () {
+
+                    decreaseQuantity(index);
+
+                };
+
+
+                const quantitySpan = document.createElement("span");
+
+                quantitySpan.className = "quantity";
+
+                quantitySpan.textContent = quantity;
+
+
+                const plusBtn = document.createElement("button");
+
+                plusBtn.type = "button";
+
+                plusBtn.textContent = "+";
+
+                plusBtn.setAttribute("aria-label", "Augmenter la quantité");
+
+                plusBtn.onclick = function () {
+
+                    increaseQuantity(index);
+
+                };
+
+
+                controls.appendChild(minusBtn);
+
+                controls.appendChild(quantitySpan);
+
+                controls.appendChild(plusBtn);
+
+
+                // Bouton supprimer
+
+                const deleteBtn = document.createElement("button");
+
+                deleteBtn.type = "button";
+
+                deleteBtn.className = "btn btn-sm btn-outline-danger";
+
+                deleteBtn.textContent = "Supprimer";
+
+                deleteBtn.onclick = function () {
+
+                    removeItem(index);
+
+                };
+
+
+                // Ajouter les éléments
+
+                productDiv.appendChild(productInfo);
+
+                productDiv.appendChild(controls);
+
+                productDiv.appendChild(deleteBtn);
+
+
+                cartItemsDiv.appendChild(productDiv);
+
+            });
+
+
+            // Afficher le total
+
+            cartTotalSpan.textContent = total.toFixed(2);
+
+
+            // Afficher le nombre total d'articles
+
+            cartCountSpan.textContent = count;
+
+
+        }
+
+
+        // Augmenter la quantité
+
+        function increaseQuantity(index) {
+
+            cart[index].quantity++;
+
+            saveCart();
+
+            displayCart();
+
+        }
+
+
+        // Diminuer la quantité
+
+        function decreaseQuantity(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity--;
+
+            } else {
+
+                removeItem(index);
+
+                return;
+
+            }
+
+            saveCart();
+
+            displayCart();
+
+        }
+
+
+        // Supprimer un produit
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            saveCart();
+
+            displayCart();
+
+        }
+
+
+        // Vider le panier
+
+        function clearCart() {
+
+            if (cart.length === 0) {
+                return;
+            }
+
+            const confirmation = confirm(
+                "Voulez-vous vraiment vider votre panier ?"
+            );
+
+            if (confirmation) {
+
+                cart = [];
+
+                saveCart();
+
+                displayCart();
+
+            }
+
+        }
+
+
+        // Affichage initial
+
+        displayCart();
+
+    </script>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>
+```
