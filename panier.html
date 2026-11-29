@@ -12,14 +12,11 @@
 
     <title>Mon Panier | OTAKO FASHION</title>
 
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet"
         href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
 
-    <!-- CSS personnalisé -->
     <link rel="stylesheet" href="projet2.css">
 
-    <!-- CSS du panier -->
     <style>
 
         body {
@@ -142,8 +139,6 @@
 <body>
 
 
-    <!-- ================= HEADER ================= -->
-
     <header>
 
         <div class="logo">
@@ -171,8 +166,6 @@
     </header>
 
 
-    <!-- ================= PANIER ================= -->
-
     <main class="container">
 
         <section class="cart-container">
@@ -181,7 +174,6 @@
                 🛒 Mon Panier
             </h2>
 
-            <!-- Nombre de produits -->
 
             <p>
                 Nombre de produits :
@@ -189,12 +181,9 @@
             </p>
 
 
-            <!-- Liste des produits -->
 
             <div id="cart-items"></div>
 
-
-            <!-- Résumé du panier -->
 
             <div class="cart-summary">
 
@@ -209,7 +198,6 @@
                 </div>
 
 
-                <!-- Boutons -->
 
                 <div class="mt-4 d-flex flex-wrap gap-2">
 
@@ -237,8 +225,6 @@
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
-
     <footer>
 
         <p>
@@ -248,11 +234,8 @@
     </footer>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
-
     <script>
 
-        // Récupérer le panier
 
         let cart = [];
 
@@ -271,16 +254,12 @@
         }
 
 
-        // Récupérer les éléments HTML
-
         const cartItemsDiv = document.getElementById("cart-items");
 
         const cartTotalSpan = document.getElementById("cart-total");
 
         const cartCountSpan = document.getElementById("cart-count");
 
-
-        // Sauvegarder le panier
 
         function saveCart() {
 
@@ -292,7 +271,6 @@
         }
 
 
-        // Afficher le panier
 
         function displayCart() {
 
@@ -302,8 +280,6 @@
 
             let count = 0;
 
-
-            // Vérifier si le panier est vide
 
             if (cart.length === 0) {
 
@@ -336,8 +312,6 @@
             }
 
 
-            // Parcourir les produits
-
             cart.forEach((item, index) => {
 
                 let price = Number(item.price) || 0;
@@ -352,14 +326,12 @@
                 count += quantity;
 
 
-                // Créer le produit
 
                 const productDiv = document.createElement("div");
 
                 productDiv.className = "cart-item";
 
 
-                // Partie produit
 
                 const productInfo = document.createElement("div");
 
@@ -478,7 +450,6 @@
                 };
 
 
-                // Ajouter les éléments
 
                 productDiv.appendChild(productInfo);
 
@@ -492,12 +463,10 @@
             });
 
 
-            // Afficher le total
 
             cartTotalSpan.textContent = total.toFixed(2);
 
 
-            // Afficher le nombre total d'articles
 
             cartCountSpan.textContent = count;
 
@@ -505,7 +474,6 @@
         }
 
 
-        // Augmenter la quantité
 
         function increaseQuantity(index) {
 
@@ -518,7 +486,6 @@
         }
 
 
-        // Diminuer la quantité
 
         function decreaseQuantity(index) {
 
@@ -541,8 +508,6 @@
         }
 
 
-        // Supprimer un produit
-
         function removeItem(index) {
 
             cart.splice(index, 1);
@@ -554,7 +519,6 @@
         }
 
 
-        // Vider le panier
 
         function clearCart() {
 
@@ -579,14 +543,11 @@
         }
 
 
-        // Affichage initial
 
         displayCart();
 
     </script>
 
-
-    <!-- Bootstrap JS -->
 
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 
